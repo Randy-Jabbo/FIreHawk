@@ -1,0 +1,576 @@
+FireHawk check run
+
+
+########## firehawk_aero_report ##########
+
+--- Geometry ---
+Wing area S            0.516 m^2
+Mean aero chord MAC    0.254 m
+Aspect ratio AR         8.00
+Tail volume coeff VH   0.482
+Stall speed (CLmax 1.25) 10.6 m/s
+
+--- Stability ---
+Neutral point          0.376 m from nose  (14.81 in)
+CG                     0.389 m from nose  (15.31 in)
+Static margin          -5.0 % MAC   (negative = unstable)
+
+--- Coefficients at V = 18.0 m/s ---
+Trim CL                0.435
+Trim CD               0.0444   (L/D = 9.8)
+CL_alpha               5.345 /rad
+Cm_alpha              +0.267 /rad   (positive = unstable)
+Cm_q                   -9.66
+Cm_de                  0.847 /rad
+Elevator tau           0.529
+
+--- Dimensional derivatives (used in the A matrix) ---
+M_alpha    +17.39 1/s^2
+M_q         -6.21 1/s
+M_de       +55.09 1/s^2
+Z_alpha/V   -6.76 1/s
+
+Open-loop poles: [-10.7 -1.87 -1.04 0.496]
+
+
+########## firehawk_block1_analysis ##########
+
+=== Item 1: Open-loop stability ===
+Neutral point: 0.376 m from nose | CG: 0.389 m | static margin: -5.0% MAC
+Open-loop poles: [-10.7 -1.87 -1.04 0.496]
+UNSTABLE as required (SR-10). Time to double: 1.40 s
+
+=== Item 2: Nominal margins ===
+Case                          PM[deg]  GMlow[dB] GMhigh[dB]   Stable   Pass
+Nominal                          76.7      -17.5       16.7        1   PASS
+
+=== Item 3: Variation sweep (airspeed x static margin, gains scaled with airspeed) ===
+Case                          PM[deg]  GMlow[dB] GMhigh[dB]   Stable   Pass
+V=13 m/s, SM=  +5% MAC           94.5       -Inf       15.7        1   PASS
+V=13 m/s, SM=  -2% MAC           77.2      -21.7       15.9        1   PASS
+V=13 m/s, SM=  -5% MAC           70.4      -15.5       15.9        1   PASS
+V=13 m/s, SM=  -8% MAC           63.5      -12.2       16.0        1   PASS
+V=15 m/s, SM=  +5% MAC          104.3       -Inf       16.1        1   PASS
+V=15 m/s, SM=  -2% MAC           82.1      -22.4       16.2        1   PASS
+V=15 m/s, SM=  -5% MAC           73.1      -16.3       16.2        1   PASS
+V=15 m/s, SM=  -8% MAC           64.3      -13.0       16.3        1   PASS
+V=18 m/s, SM=  +5% MAC           98.5       -Inf       16.5        1   PASS
+V=18 m/s, SM=  -2% MAC           88.4      -23.3       16.6        1   PASS
+V=18 m/s, SM=  -5% MAC           76.7      -17.5       16.7        1   PASS
+V=18 m/s, SM=  -8% MAC           65.2      -14.3       16.7        1   PASS
+V=22 m/s, SM=  +5% MAC           87.9       -Inf       17.2        1   PASS
+V=22 m/s, SM=  -2% MAC           93.8      -24.2       17.2        1   PASS
+V=22 m/s, SM=  -5% MAC           81.2      -18.6       17.3        1   PASS
+V=22 m/s, SM=  -8% MAC           66.7      -15.7       17.3        1   PASS
+V=25 m/s, SM=  +5% MAC           81.6       -Inf       17.6        1   PASS
+V=25 m/s, SM=  -2% MAC           94.3      -24.6       17.6        1   PASS
+V=25 m/s, SM=  -5% MAC           84.3      -19.3       17.7        1   PASS
+V=25 m/s, SM=  -8% MAC           68.0      -16.6       17.7        1   PASS
+
+=== Item 4: Servo lag and latency sweep ===
+Case                          PM[deg]  GMlow[dB] GMhigh[dB]   Stable   Pass
+tau=0.03 s, delay=1 smp          81.5      -17.5       16.6        1   PASS
+tau=0.03 s, delay=2 smp          76.4      -17.5       12.8        1   PASS
+tau=0.05 s, delay=1 smp          76.7      -17.5       16.7        1   PASS
+tau=0.05 s, delay=2 smp          71.8      -17.4       12.8        1   PASS
+tau=0.08 s, delay=1 smp          70.3      -17.4       17.1        1   PASS
+tau=0.08 s, delay=2 smp          65.6      -17.4       13.1        1   PASS
+tau=0.10 s, delay=1 smp          66.6      -17.4       17.5        1   PASS
+tau=0.10 s, delay=2 smp          62.0      -17.3       13.4        1   PASS
+
+
+########## firehawk_power ##########
+
+=== 1. Cruise at 18 m/s, mass 4.44 kg ===
+Lift coefficient CL        0.435
+Drag                        4.45 N   (L/D = 9.8)
+Parasite power              63.2 W
+Induced power               17.0 W
+Power to fly (thrust x V)   80.2 W
+Propulsion efficiency      0.506   (prop 0.65 x motor 0.82 x ESC 0.95)
+Propulsion, from battery   158.3 W
+Avionics                    22.4 W
+TOTAL from battery         180.7 W   (~8.1 A at 22.2 V)
+Cross-check, Lesson 6 prop + motor model: 133.9 W propulsion (efficiency 0.600), 156.3 W total.
+  The 0.506 above is the cautious estimate: endurance below is a lower bound.
+
+=== 2. Speeds ===
+Stall (CLmax 1.25)         10.6 m/s
+Least power (endurance)     9.8 m/s (too close to stall to use)
+Least drag  (range)        12.9 m/s 
+Cruise                     18.0 m/s  (1.70 x stall)
+
+=== 3. Endurance at constant 18 m/s ===
+Usable energy (100% -> 20% SOC)   224.5 Wh
+Endurance                            74.5 min   (86.2 min with the Lesson 6 prop + motor model)
+
+=== 4. Battery size sweep (cruise at 18 m/s, need 45 min to 20% SOC) ===
+    Ah   Pack[g] Plane[kg]     Stall Endur[min]     OK
+     4       550      3.34     9.2         27     NO
+     5       688      3.48     9.4         33     NO
+     6       825      3.62     9.6         40     NO
+     8      1100      3.89     9.9         52    yes
+    10      1375      4.17    10.3         64    yes
+    12      1650      4.44    10.6         75    yes
+    14      1925      4.72    10.9         85    yes
+    16      2200      4.99    11.3         95    yes
+
+=== 5. Mission simulation (FireHawk_Power) ===
+Flight time                 45.0 min
+Peak power / current         320 W / 12.9 A   (ESC limit 45 A)
+Voltage start / end        24.88 / 22.97 V
+SOC at landing              52.4 %
+Energy used                135.2 Wh
+
+
+########## firehawk_nonlinear_check ##########
+
+=== 1. Trim at 18 m/s (level flight) ===
+Converged in 4 iterations, residual 5.1e-12   OK
+Angle of attack = pitch   -1.35 deg
+Elevator                  -6.52 deg   (+ = nose-up)
+Throttle                   69.9 %
+Prop speed                 6012 rpm
+Thrust (= drag)            4.46 N
+Battery power, propulsion 133.9 W  (+ 22.4 W avionics = 156.3 W)
+
+=== 2. Propulsion efficiency at cruise ===
+              Model Lesson 5 guess
+Prop          0.743          0.650
+Motor         0.850          0.820
+ESC           0.950          0.950
+Overall       0.600          0.506
+
+=== 3. Trim vs airspeed ===
+     V     alpha   elevator   throttle      rpm     P_batt    Wh/km
+    12     4.39°     -8.33°      54.5%     4693     79.6 W     2.36 OK
+    13     2.82°     -7.83°      56.3%     4843     83.4 W     2.26 OK
+    14     1.62°     -7.45°      58.5%     5033     89.6 W     2.22 OK
+    15     0.65°     -7.15°      61.0%     5250     97.8 W     2.23 OK
+    16    -0.14°     -6.90°      63.8%     5489    108.0 W     2.26 OK
+    17    -0.80°     -6.69°      66.8%     5745    119.9 W     2.33 OK
+    18    -1.35°     -6.52°      69.9%     6012    133.9 W     2.41 OK
+    19    -1.81°     -6.37°      73.2%     6289    149.8 W     2.52 OK
+    20    -2.21°     -6.24°      76.6%     6573    167.7 W     2.64 OK
+    21    -2.55°     -6.14°      80.0%     6863    187.8 W     2.78 OK
+    22    -2.85°     -6.04°      83.5%     7158    210.1 W     2.94 OK
+Best range speed: about 14 m/s (2.22 Wh/km, vs 2.41 at the 18 m/s cruise)
+
+=== 4. Performance at full throttle (battery at 22.2 V) ===
+Static thrust              21.9 N  (2.24 kgf, thrust/weight 0.50)
+  at 8429 rpm, motor current 18.8 A
+Max climb rate at 16 m/s  4.34 m/s
+Max climb rate at 18 m/s  4.16 m/s
+Top speed (level)          26.5 m/s
+
+=== 5. Poles: linear model vs nonlinear model linearized at trim ===
+Trim check: largest state derivative 4.9e-10 (should be ~0)
+Linear (firehawk_plant):  [-10.7 -1.87 -1.04 0.496]
+Nonlinear, linearized:    [-29.9 -10.7 -1.8 -1.21 0.45]
+Speed damping X_u:   linear -0.111   nonlinear -0.254   (prop thrust falls as speed rises)
+
+=== 6. Nonlinear simulation (FireHawk_Nonlinear) ===
+Step peak                6.57 deg at 2.92 s
+Disturbance peak         8.93 deg at 6.99 s
+Airspeed: start 18.0, lowest 14.5, end 14.8 m/s (stall ~10.6)
+Height gained            12.5 m
+No stall: peak angle of attack 1.3 deg (stalls at 7.7 deg)
+
+
+########## firehawk_tecs_check ##########
+
+=== 1. Inner pitch loop on the nonlinear model (trim + linearize, gains scaled with airspeed) ===
+Case                      PM[deg]  GMlow[dB] GMhigh[dB] de_trim     thr   Pass
+V=13 m/s, SM=  +5% MAC     94.5       -Inf       15.7  -2.30°   56.3%   PASS
+V=13 m/s, SM=  -2% MAC     77.2      -21.8       15.9  -6.17°   56.3%   PASS
+V=13 m/s, SM=  -5% MAC     70.4      -15.9       15.9  -7.83°   56.3%   PASS
+V=13 m/s, SM=  -8% MAC     63.5      -12.6       16.0  -9.49°   56.2%   PASS
+V=15 m/s, SM=  +5% MAC    104.3       -Inf       16.1  -2.99°   61.0%   PASS
+V=15 m/s, SM=  -2% MAC     82.1      -22.5       16.2  -5.90°   61.0%   PASS
+V=15 m/s, SM=  -5% MAC     73.1      -16.7       16.2  -7.15°   61.0%   PASS
+V=15 m/s, SM=  -8% MAC     64.3      -13.6       16.3  -8.40°   61.0%   PASS
+V=18 m/s, SM=  +5% MAC     98.7       -Inf       16.5  -3.62°   69.9%   PASS
+V=18 m/s, SM=  -2% MAC     88.4      -23.2       16.6  -5.65°   69.9%   PASS
+V=18 m/s, SM=  -5% MAC     76.7      -17.6       16.7  -6.52°   69.9%   PASS
+V=18 m/s, SM=  -8% MAC     65.3      -14.7       16.7  -7.39°   69.9%   PASS
+V=22 m/s, SM=  +5% MAC     88.2       -Inf       17.2  -4.09°   83.5%   PASS
+V=22 m/s, SM=  -2% MAC     93.8      -24.1       17.2  -5.46°   83.5%   PASS
+V=22 m/s, SM=  -5% MAC     81.2      -18.6       17.3  -6.04°   83.5%   PASS
+V=22 m/s, SM=  -8% MAC     66.7      -16.0       17.3  -6.63°   83.5%   PASS
+V=25 m/s, SM=  +5% MAC     82.0       -Inf       17.6  -4.31°   94.3%   PASS
+V=25 m/s, SM=  -2% MAC     94.3      -24.8       17.6  -5.37°   94.4%   PASS
+V=25 m/s, SM=  -5% MAC     84.3      -19.3       17.7  -5.82°   94.4%   PASS
+V=25 m/s, SM=  -8% MAC     68.0      -16.8       17.7  -6.28°   94.4%   PASS
+0 of 20 cases fail.
+
+=== 2. Energy controller scenarios (FireHawk_TECS) ===
+
+S1 climb 20 m
+  Airspeed  min 17.41  max 18.70  end 17.99 m/s   (limit 16)
+  Height    max 21.2  end 20.03 m
+  Throttle  min 0.63  max 0.93
+  Peak angle of attack -0.2 deg (stall 7.7)   underspeed mode: no
+  Reaches 95% of height at 11.8 s
+
+S2 slow to 16 m/s
+  Airspeed  min 16.03  max 18.00  end 16.03 m/s   (limit 16)
+  Height    max 0.9  end 0.00 m
+  Throttle  min 0.49  max 0.70
+  Peak angle of attack 0.0 deg (stall 7.7)   underspeed mode: no
+
+S3 ask for 12 m/s
+  Airspeed  min 16.03  max 18.00  end 16.03 m/s   (limit 16)
+  Height    max 0.9  end 0.00 m
+  Throttle  min 0.49  max 0.70
+  Peak angle of attack 0.0 deg (stall 7.7)   underspeed mode: no
+
+S4 ask 60 m at 4 m/s
+  Airspeed  min 16.16  max 19.87  end 17.99 m/s   (limit 16)
+  Height    max 63.8  end 60.00 m
+  Throttle  min 0.53  max 1.00
+  Peak angle of attack 0.4 deg (stall 7.7)   underspeed mode: no
+  Reaches 95% of height at 16.4 s
+
+
+########## firehawk_launch_check ##########
+
+=== Slowest hand throw that still flies away (release 2 m up, never below 1 m) ===
+Setup                            Motor                                 Pitch 5   Pitch 10
+12x8E                            already at full when released          7.7 m/s     8.2 m/s
+12x8E                            starts 0.25 s after release            8.9 m/s     9.5 m/s
+14x10F folding (rough)           already at full when released          6.0 m/s     6.2 m/s
+14x10F folding (rough)           starts 0.25 s after release            8.2 m/s     8.4 m/s
+12x8E, hot day (35 C, 1000 m)    already at full when released          8.7 m/s     9.4 m/s
+12x8E, hot day (35 C, 1000 m)    starts 0.25 s after release            9.8 m/s    10.5 m/s
+(Pitch = takeoff pitch angle the autopilot holds. Stall speed is 10.6 m/s.)
+
+Saved to graphs/: hand_launch.png (+ PDF copy)
+
+
+########## firehawk_servo_compare ##########
+
+=== Servo comparison: pitch holding on the nonlinear FireHawk model ===
+CG case                        Servo                                   Calm wobble     Turbulence    Turb. max
+                                                                        (deg, p-p)     (deg, RMS)        (deg)
+Nominal CG (5% MAC unstable)   SG90 (plastic gear, analog)                    4.76           2.28         4.19
+Nominal CG (5% MAC unstable)   Xwave X20MG (metal gear, digital)              0.38           0.61         1.79
+Nominal CG (5% MAC unstable)   Perfect servo (reference)                      0.32           0.50         1.56
+Aft CG limit (8% MAC unstable) SG90 (plastic gear, analog)                    4.47           2.30         4.46
+Aft CG limit (8% MAC unstable) Xwave X20MG (metal gear, digital)              0.49           0.68         2.03
+Aft CG limit (8% MAC unstable) Perfect servo (reference)                      0.42           0.55         1.76
+
+Saved to graphs/: servo_compare_time.png, servo_compare_summary.png (+ PDF copies)
+
+
+########## firehawk_wind_check ##########
+
+=== Turbulence check: nonlinear model, full autopilot, 60 s at 120 m ===
+Stall angle 7.7 deg, stall speed 10.6 m/s. Wind speeds are at 6 m above the ground.
+CG                             Level               gust   gust |  height  height |  speed  speed |    AoA |    elev   elev |     thr | 
+                               (wind)               fwd   vert |     RMS     max |    min    max |    max |     RMS  limit |   range | 
+                                                    m/s    m/s |       m       m |    m/s    m/s |    deg |     deg  %time |       % | 
+Target CG (5% MAC unstable)    Light (15 kt)       0.55   0.66 |    1.30    2.55 |  17.32  18.63 |    0.8 |    0.54    0.0 |  44- 87 | OK
+Target CG (5% MAC unstable)    Moderate (30 kt)    1.10   1.33 |    2.90    5.93 |  16.55  20.04 |    2.8 |    0.90    0.0 |   4-100 | OK
+Target CG (5% MAC unstable)    Severe (45 kt)      1.65   1.99 |    4.96   11.20 |  16.29  21.29 |    4.2 |    1.12    0.0 |   0-100 | OK
+Aft CG limit (8% MAC unstable) Light (15 kt)       0.55   0.66 |    1.31    2.46 |  17.31  18.62 |    1.1 |    0.72    0.0 |  44- 87 | OK
+Aft CG limit (8% MAC unstable) Moderate (30 kt)    1.10   1.33 |    2.98    6.21 |  16.51  19.91 |    3.3 |    1.12    0.0 |   3-100 | OK
+Aft CG limit (8% MAC unstable) Severe (45 kt)      1.65   1.99 |    4.99   11.16 |  15.88  21.38 |    4.7 |    1.39    0.0 |   0-100 | OK
+(height = distance from the commanded height. AoA max must stay under 5.7 deg. elev RMS = elevator movement about trim.)
+[Warning: Vectorized content might take a long time to create, or it might contain unexpected results. Set 'ContentType' to 'image' for better performance. <a href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see
+this message again.] 
+
+Saved to graphs/: wind_gusts.png (+ PDF copy)
+
+
+########## firehawk_noise_check ##########
+
+=== Sensor noise check: moderate turbulence (30 kt wind), 60 s at 120 m ===
+Sensor noise per sample: gyro 0.30 deg/s (bias 0.50 deg/s), accelerometer 0.30 m/s^2, airspeed 0.30 m/s, barometer 0.15 m, GPS velocity 0.10 m/s
+CG                             Pitch comes from            | est err est err |  height  height |  speed  speed |    AoA |    elev | 
+                                                           | RMS deg max deg |   RMS m   max m |    min    max |    max | RMS deg | 
+Target CG (5% MAC unstable)    Perfect sensors             |    0.00    0.00 |    2.90    5.93 |  16.55  20.04 |    2.8 |    0.90 | OK
+Target CG (5% MAC unstable)    Fused (gyro + accel)        |    0.35    0.94 |    2.58    5.62 |  15.67  20.13 |    3.2 |    1.10 | OK
+Target CG (5% MAC unstable)    Fused, no GPS correction    |    4.38   11.69 |    3.69   11.31 |  13.47  20.32 |    3.8 |    0.95 | OK
+Target CG (5% MAC unstable)    Gyro only                   |   19.03   30.14 |   11.76   45.99 |  16.77  32.28 |    2.0 |    0.76 | CHECK
+Target CG (5% MAC unstable)    Accel only                  |   30.62   41.97 |   10.91   16.82 |   8.03  17.47 |    5.9 |    2.29 | LOST at 9 s
+Aft CG limit (8% MAC unstable) Perfect sensors             |    0.00    0.00 |    2.98    6.21 |  16.51  19.91 |    3.3 |    1.12 | OK
+Aft CG limit (8% MAC unstable) Fused (gyro + accel)        |    0.35    0.90 |    2.73    6.02 |  14.84  20.14 |    3.5 |    1.22 | OK
+Aft CG limit (8% MAC unstable) Fused, no GPS correction    |    4.86   12.42 |    4.08   12.04 |  13.12  20.68 |    4.4 |    1.24 | OK
+Aft CG limit (8% MAC unstable) Gyro only                   |   19.03   30.14 |   12.30   47.95 |  17.02  32.46 |    1.8 |    1.02 | CHECK
+Aft CG limit (8% MAC unstable) Accel only                  |   39.04   64.07 |    7.28   14.97 |   8.79  19.76 |    6.4 |    0.88 | LOST at 8 s
+(est err = estimated pitch minus true pitch. elev RMS = elevator movement about trim: more movement means more servo wear.)
+[Warning: Vectorized content might take a long time to create, or it might contain unexpected results. Set 'ContentType' to 'image' for better performance. <a href="matlab:warning('off', 'MATLAB:print:ContentTypeImageSuggested')">Click here</a> to not see
+this message again.] 
+
+Saved to graphs/: sensor_noise.png (+ PDF copy)
+
+
+########## firehawk_sim_gust_check ##########
+
+=== Simulink (FireHawk_Gusts): moderate turbulence (30 kt wind), 60 s at 120 m ===
+CG                             Sensors               | est err est err |  height  height |  speed  speed |    AoA |    elev | 
+                                                     | RMS deg max deg |   RMS m   max m |    min    max |    max | RMS deg | 
+Target CG (5% MAC unstable)    Perfect sensors       |    0.00    0.00 |    2.87    5.80 |  16.61  20.00 |    2.8 |    0.87 | OK
+Target CG (5% MAC unstable)    Fused (gyro + accel)  |    0.34    0.99 |    2.50    5.33 |  15.73  19.99 |    2.8 |    1.05 | OK
+Aft CG limit (8% MAC unstable) Perfect sensors       |    0.00    0.00 |    2.95    5.95 |  16.40  19.95 |    3.2 |    1.08 | OK
+Aft CG limit (8% MAC unstable) Fused (gyro + accel)  |    0.36    1.10 |    2.58    5.58 |  15.23  19.97 |    3.4 |    1.16 | OK
+(Compare with firehawk_wind_check and firehawk_noise_check: close, not identical.)
+
+
+########## firehawk_lat_report ##########
+
+=== 1. Roll/yaw model at 18 m/s (wing, tail and fuselage from AE Nov 17; ailerons, rudder and inertias still estimated) ===
+Vertical tail: area 32.0 in^2, arm 37.7 in, volume coefficient 0.019 (typical 0.02 to 0.05)
+Coefficient (per rad)                 Value   Meaning
+Cn_beta  weathercock stability       +0.055   must be +  (nose turns into the wind)
+Cl_beta  dihedral effect             -0.134   must be -  (rolls away from a sideslip)
+Cl_p     roll damping                -0.524   
+Cn_r     yaw damping                 -0.072   
+Cl_r     roll from yaw rate          +0.115   drives the spiral
+Cl_da    aileron power               +0.230   
+Cn_da    adverse yaw                 -0.020   nose swings the wrong way at first
+Cn_dr    rudder power                +0.041   
+
+=== 2. Natural motions with no autopilot (requirement: MIL-F-8785C, small aircraft, cruise) ===
+ Speed |  Roll time |     Dutch     roll | Spiral                   | Verdict
+   m/s |    const s |  period s  damping |                          | 
+    13 |      0.087 |      1.69     0.14 | UNSTABLE, doubles in 14 s | CHECK
+    18 |      0.063 |      1.39     0.12 | stable, halves in 12 s   | OK
+    25 |      0.045 |      1.08     0.14 | stable, halves in 8 s    | OK
+(Needs: roll time constant under 1.4 s, Dutch roll damping over 0.08, spiral doubling slower than 20 s.)
+
+=== 3. Dihedral (AE: 5.0 deg) ===
+Spiral becomes stable above 2.4 deg of dihedral at 18 m/s and above 7.1 deg at 13 m/s.
+Dutch roll damping at 13 m/s falls from 0.27 (0 deg) to 0.02 (15 deg): more dihedral trades one for the other.
+The wing height is included (fh.z_wing = 3.0 in above the fuselage centerline): a high wing adds to the dihedral effect.
+
+=== 4. Roll rate at full aileron (25 deg each side) ===
+ Speed |    Roll rate |   Time to bank | Verdict
+   m/s |        deg/s |      60 deg, s | (needs under 1.7 s)
+    13 |          105 |           1.56 | OK
+    18 |          162 |           0.49 | OK
+    25 |          236 |           0.33 | OK
+
+=== 5. Crosswind at approach speed 13.8 m/s (1.3 x stall): flying straight with the nose held on the runway line ===
+ Crosswind |  Sideslip |   Rudder  Aileron |   Bank | Rudder used
+        kt |       deg |      deg      deg |    deg | % of travel
+         5 |      10.7 |     -9.4      6.1 |    2.4 |    37% OK
+        10 |      21.9 |    -19.1     12.4 |    4.8 |    76% CHECK
+        15 |      34.0 |    -29.7     19.3 |    7.5 |   119% CHECK
+Largest crosswind with 25% of the rudder left in reserve: 10 kt (5.1 m/s).
+(This limit only applies if the plane must touch down pointing along the runway. Landing crabbed, nose into the wind, needs no rudder.
+ Sideslip beyond about 15 deg is outside what this linear model can be trusted for.)
+
+=== 6. Level turns at 18 m/s ===
+  Radius |   Bank |  g load |  Stall speed | Speed margin |      Power | 
+       m |    deg |         |          m/s |      x stall |   vs level | 
+      40 |   39.5 |    1.30 |         12.1 |         1.49 |       +14% | CHECK
+      50 |   33.4 |    1.20 |         11.6 |         1.55 |        +9% | OK
+      75 |   23.8 |    1.09 |         11.1 |         1.62 |        +4% | OK
+     100 |   18.3 |    1.05 |         10.9 |         1.65 |        +2% | OK
+     150 |   12.4 |    1.02 |         10.7 |         1.68 |        +1% | OK
+     250 |    7.5 |    1.01 |         10.7 |         1.69 |        +0% | OK
+Tightest turn at the 35 deg bank limit: 47 m radius (94 m across), one full circle every 16 s.
+(OK = bank within the limit and airspeed at least 1.3 x the stall speed in that turn. Power is thrust power.)
+
+=== 7. Roll autopilot (Kphi 0.60, Kp 0.08) + yaw damper (Kr 0.15) + rudder mix (1.0 x aileron), gains scaled with airspeed ===
+ Speed | Aileron    loop         |  Rudder    loop |  Stable? | Verdict
+   m/s |  PM deg   GM dB  wc r/s |  PM deg   GM dB |          | (PM >= 45, GM >= 6)
+    13 |    68.5    13.4    7.87 |    none    27.6 |      yes | OK
+    15 |    73.4    14.2    7.11 |    none    27.7 |      yes | OK
+    18 |    79.0    15.2    6.14 |    none    27.7 |      yes | OK
+    22 |    83.9    16.4    5.25 |    none    27.8 |      yes | OK
+    25 |    87.9    17.3    4.65 |    none    27.8 |      yes | OK
+Worst case: phase margin 68.5 deg, gain margin 13.4 dB.  ("none" = that loop never reaches gain 1, so it has no phase margin to lose.)
+
+Bank command 0 -> 30 deg:
+                                             | 90% time s |  Overshoot | Max sideslip |  Max aileron |  Max rudder | Final bank
+18 m/s: mix + yaw damper                     |       1.08 |       0.0% |        3.7 deg |       13.8 deg |      13.7 deg | 29.5 deg
+18 m/s: yaw damper only                      |       1.51 |       0.0% |        8.4 deg |       13.8 deg |       2.8 deg | 29.3 deg
+18 m/s: neither                              |       1.31 |       0.6% |        9.5 deg |       13.8 deg |       0.0 deg | 29.3 deg
+13 m/s: mix + yaw damper                     |       1.34 |       1.9% |       11.6 deg |       22.8 deg |      22.8 deg | 30.6 deg
+13 m/s: yaw damper only                      |       2.03 |       2.9% |       18.8 deg |       22.8 deg |       7.6 deg | 30.9 deg
+13 m/s: neither                              |       1.65 |       8.6% |       22.2 deg |       22.8 deg |       0.0 deg | 30.9 deg
+12.2 m/s, flaps (landing): mix + yaw damper  |       1.59 |       0.6% |       14.0 deg |       23.4 deg |      23.5 deg | 30.2 deg
+12.2 m/s, flaps (landing): yaw damper only   |       2.47 |       1.4% |       21.8 deg |       23.4 deg |       8.5 deg | 30.4 deg
+12.2 m/s, flaps (landing): neither           |       1.91 |       5.5% |       25.5 deg |       23.4 deg |       0.0 deg | 30.4 deg
+(Max sideslip is the nose lagging behind the turn as the plane rolls in. The rudder mix is what keeps it small:
+ without it the sideslip and the dihedral effect fight the roll, most of all at low speed.)
+
+Saved to graphs/: lat_bank_step.png, lat_turns.png, lat_dihedral.png (+ PDF copies)
+
+
+########## firehawk_turn_check ##########
+
+=== 1. Steady level turns at 18 m/s (aft CG limit) ===
+  Bank | g load |  Radius | Angle of   Margin | Elevator Throttle | Stall speed | Pitch rate
+   deg |        |       m |   attack to stall |      deg        % | in turn m/s |      deg/s
+     0 |   1.00 |     Inf |     -1.4      9.1 |     -7.4       70 |        10.6 |        0.0
+    20 |   1.06 |      91 |     -1.1      8.8 |     -7.1       70 |        10.9 |        3.9
+    30 |   1.15 |      57 |     -0.6      8.4 |     -6.8       71 |        11.4 |        9.0
+    35 |   1.22 |      47 |     -0.3      8.1 |     -6.5       72 |        11.7 |       12.5
+    45 |   1.41 |      33 |      0.6      7.1 |     -5.9       73 |        12.6 |       22.1
+    60 |   2.00 |      19 |      3.4      4.3 |     -4.6       80 |        15.0 |       46.8
+(Pitch rate = how fast the nose must keep pitching, in the plane's own axes, just to hold the turn. Bank limit is 35 deg.)
+
+=== 2. Pitch-loop stability margins away from straight-and-level cruise (need PM >= 45 deg, GM >= 6 dB) ===
+CG         Condition                          |  PM deg  GMlow dB GMhigh dB | Verdict
+Target     13 m/s,  0 deg bank (1.00 g)       |    70.4     -15.9      15.9 | OK
+Target     13 m/s, 30 deg bank (1.15 g)       |    73.8     -21.2      16.1 | OK
+Target     13 m/s, 35 deg bank (1.22 g)       |    74.9     -23.7      16.1 | OK
+Target     13 m/s, 45 deg bank (1.41 g)       |    77.3     -17.8      16.3 | OK
+Target     18 m/s,  0 deg bank (1.00 g)       |    76.7     -17.6      16.7 | OK
+Target     18 m/s, 30 deg bank (1.15 g)       |    80.7     -23.4      16.8 | OK
+Target     18 m/s, 35 deg bank (1.22 g)       |    82.1     -27.9      16.9 | OK
+Target     18 m/s, 45 deg bank (1.41 g)       |    85.9      -Inf      17.0 | OK
+Target     landing, clean, 12.7 m/s           |    70.0     -15.7      15.9 | OK
+Target     landing, clean, 13.8 m/s           |    71.5     -16.2      16.0 | OK
+Target     landing, flaps, 11.2 m/s           |    69.6     -13.3      17.8 | OK
+Target     landing, flaps, 12.2 m/s           |    70.2     -15.1      16.6 | OK
+Target     landing, airbrakes, 14.0 m/s       |    71.8     -16.4      16.1 | OK
+Target     landing, airbrakes, 15.2 m/s       |    73.4     -17.0      16.3 | OK
+Target     landing, flaps + airbrakes, 12.1 m/s |    70.1     -15.1      16.7 | OK
+Target     landing, flaps + airbrakes, 13.1 m/s |    70.6     -16.5      15.9 | OK
+Aft limit  13 m/s,  0 deg bank (1.00 g)       |    63.5     -12.6      16.0 | OK
+Aft limit  13 m/s, 30 deg bank (1.15 g)       |    66.5     -15.0      16.1 | OK
+Aft limit  13 m/s, 35 deg bank (1.22 g)       |    67.3     -15.6      16.2 | OK
+Aft limit  13 m/s, 45 deg bank (1.41 g)       |    65.8     -10.6      16.3 | OK
+Aft limit  18 m/s,  0 deg bank (1.00 g)       |    65.3     -14.7      16.7 | OK
+Aft limit  18 m/s, 30 deg bank (1.15 g)       |    68.8     -17.4      16.9 | OK
+Aft limit  18 m/s, 35 deg bank (1.22 g)       |    70.2     -18.6      16.9 | OK
+Aft limit  18 m/s, 45 deg bank (1.41 g)       |    73.6     -22.9      17.0 | OK
+Aft limit  landing, clean, 12.7 m/s           |    63.3     -12.5      15.9 | OK
+Aft limit  landing, clean, 13.8 m/s           |    63.8     -13.0      16.1 | OK
+Aft limit  landing, flaps, 11.2 m/s           |    62.0     -10.1      17.9 | OK
+Aft limit  landing, flaps, 12.2 m/s           |    63.2     -11.9      16.6 | OK
+Aft limit  landing, airbrakes, 14.0 m/s       |    63.8     -13.3      16.1 | OK
+Aft limit  landing, airbrakes, 15.2 m/s       |    64.4     -14.0      16.3 | OK
+Aft limit  landing, flaps + airbrakes, 12.1 m/s |    63.0     -12.0      16.7 | OK
+Aft limit  landing, flaps + airbrakes, 13.1 m/s |    63.7     -13.4      16.0 | OK
+Worst phase margin in this table: 62.0 deg. (GMlow = how far the gain can FALL before the unstable plane gets away.)
+The wings-level rows repeat firehawk_tecs_check (no toolbox needed here).
+
+=== 3. Flown turns at 18 m/s: roll in at 5 s, hold, roll out at 25 s. Energy controller holds height and speed ===
+CG         Turn                     Turn         |  height  height |  speed  speed |    AoA   margin | elevator throttle | 
+                                    compensation |  lost m  gain m |    min    max |    max to stall |  max deg    max % | 
+Target     30 deg                   off          |     0.8     0.9 |   17.6   18.3 |   -0.2      7.9 |      7.2       72 | OK
+Target     30 deg                   on           |     0.5     0.5 |   17.8   18.2 |   -0.5      8.2 |      6.9       71 | OK
+Target     35 deg (bank limit)      off          |     1.1     1.3 |   17.4   18.5 |    0.2      7.6 |      7.4       72 | OK
+Target     35 deg (bank limit)      on           |     0.6     0.6 |   17.7   18.2 |   -0.2      7.9 |      6.9       72 | OK
+Target     45 deg (past limit)      off          |     2.0     2.6 |   16.8   18.8 |    1.2      6.5 |      8.1       74 | OK
+Target     45 deg (past limit)      on           |     1.1     1.1 |   17.5   18.4 |    0.7      7.0 |      7.4       74 | OK
+Target     35 deg + moderate turb.  off          |     3.5     9.4 |   16.5   20.9 |    4.2      3.5 |      9.3      100 | OK
+Target     35 deg + moderate turb.  on           |     2.8     9.3 |   16.4   21.5 |    4.0      3.7 |      9.3      100 | OK
+Aft limit  30 deg                   off          |     0.7     0.8 |   17.6   18.3 |   -0.4      8.1 |      8.1       72 | OK
+Aft limit  30 deg                   on           |     0.4     0.4 |   17.8   18.1 |   -0.4      8.1 |      7.9       71 | OK
+Aft limit  35 deg (bank limit)      off          |     1.0     1.2 |   17.4   18.4 |    0.2      7.5 |      8.5       72 | OK
+Aft limit  35 deg (bank limit)      on           |     0.5     0.5 |   17.8   18.2 |   -0.1      7.9 |      7.9       72 | OK
+Aft limit  45 deg (past limit)      off          |     1.7     2.5 |   16.8   18.7 |    1.3      6.4 |      8.9       74 | OK
+Aft limit  45 deg (past limit)      on           |     0.9     0.9 |   17.6   18.3 |    0.7      7.0 |      8.3       74 | OK
+Aft limit  35 deg + moderate turb.  off          |     3.5     9.3 |   15.9   20.8 |    4.8      2.9 |     10.4      100 | OK
+Aft limit  35 deg + moderate turb.  on           |     2.7     9.4 |   16.0   21.3 |    4.8      3.0 |     10.4      100 | OK
+(OK = stays 2 deg or more below stall, airspeed above 1.2 x the stall speed in that turn, and loses no more than 10 m.
+ height lost / gain = furthest below / above the commanded height from the roll-in on.)
+
+Saved to graphs/: turns.png (+ PDF copy)
+
+
+########## firehawk_landing_check ##########
+
+=== 1. Gliding with the motor off (target CG) ===
+                   |  Stall | Airspeed |  Sink rate | Glide path | Glide ratio |  Angle of | Margin to
+                   |    m/s |      m/s |        m/s |        deg |             |    attack | stall deg
+Clean              |   10.6 |     12.7 |       1.06 |        4.8 |        11.9 |       3.2 |       4.5
+Clean              |   10.6 |     13.8 |       1.16 |        4.8 |        11.9 |       1.8 |       5.9
+Clean              |   10.6 |     15.9 |       1.44 |        5.2 |        11.0 |      -0.1 |       7.8
+Flaps              |    9.4 |     11.2 |       1.42 |        7.3 |         7.8 |       0.7 |       5.5
+Flaps              |    9.4 |     12.2 |       1.59 |        7.5 |         7.6 |      -1.1 |       7.3
+Flaps              |    9.4 |     14.0 |       2.06 |        8.4 |         6.7 |      -3.6 |       9.8
+Airbrakes          |   11.7 |     14.0 |       1.62 |        6.6 |         8.6 |       4.6 |       4.0
+Airbrakes          |   11.7 |     15.2 |       1.88 |        7.1 |         8.0 |       3.5 |       5.1
+Airbrakes          |   11.7 |     17.5 |       2.58 |        8.5 |         6.7 |       1.9 |       6.7
+Flaps + airbrakes  |   10.1 |     12.1 |       1.85 |        8.8 |         6.5 |       2.1 |       5.0
+Flaps + airbrakes  |   10.1 |     13.1 |       2.14 |        9.4 |         6.0 |       0.6 |       6.5
+Flaps + airbrakes  |   10.1 |     15.1 |       2.94 |       11.2 |         5.0 |      -1.6 |       8.7
+(Three rows each: 1.2, 1.3 and 1.5 x that setup's stall speed. 1.3 x is the approach speed.
+ Glide path is the steepest steady descent: any steeper and the plane speeds up.)
+
+=== 2. Landings into the wind: approach at 1.3 x stall + 0.3 x wind speed, sinking 0.8 m/s, then flare ===
+Each wind case is flown 10 times with a different random gust sequence. Calm air has no gusts, so it is flown once.
+CG         Setup              Air         | approach  touch |   sink   sink  worst |  flare  slide |  worst | Landings                  
+                                          |    speed  speed | median  worst   drop | length length |  stall |                           
+                                          |      m/s    m/s |    m/s    m/s     cm |      m      m | margin |                           
+Target     Clean              Calm        |     13.8   13.3 |   0.54   0.54    1.5 |     34     18 |    5.1 | OK  1  firm  0  hard  0  lost  0
+Target     Clean              5 kt wind   |     14.6   13.2 |   0.63   0.95    4.6 |     40     11 |    2.5 | OK 10  firm  0  hard  0  lost  0
+Target     Clean              10 kt wind  |     15.3   13.7 |   0.88   1.41   10.1 |     32      7 |    1.1 | OK  6  firm  4  hard  0  lost  0
+Target     Clean              15 kt wind  |     16.1   14.2 |   1.07   1.58   12.8 |     28      5 |   -1.8 | OK  5  firm  5  hard  0  lost  0
+Target     Flaps              Calm        |     12.2   11.3 |   0.65   0.65    2.1 |     19     13 |    5.6 | OK  1  firm  0  hard  0  lost  0
+Target     Flaps              5 kt wind   |     12.9   11.5 |   0.66   1.29    8.4 |     20      8 |    2.1 | OK  9  firm  1  hard  0  lost  0
+Target     Flaps              10 kt wind  |     13.7   12.1 |   1.15   2.47   31.0 |     15      5 |    3.7 | OK  4  firm  5  hard  1  lost  0
+Target     Flaps              15 kt wind  |     14.5   12.3 |   1.21   1.37    9.5 |     14      2 |    2.6 | OK  3  firm  7  hard  0  lost  0
+Target     Airbrakes          Calm        |     15.2   13.9 |   0.14   0.14    0.1 |     28     20 |    3.7 | OK  1  firm  0  hard  0  lost  0
+Target     Airbrakes          5 kt wind   |     16.0   14.0 |   0.70   1.32    8.8 |     32     13 |    1.6 | OK  9  firm  1  hard  0  lost  0
+Target     Airbrakes          10 kt wind  |     16.7   14.5 |   1.03   3.17   51.2 |     26      9 |   -0.4 | OK  5  firm  4  hard  1  lost  0
+Target     Airbrakes          15 kt wind  |     17.5   15.1 |   1.13   1.62   13.3 |     26      5 |   -0.9 | OK  5  firm  5  hard  0  lost  0
+Target     Flaps + airbrakes  Calm        |     13.1   11.8 |   0.68   0.68    2.3 |     19     14 |    4.2 | OK  1  firm  0  hard  0  lost  0
+Target     Flaps + airbrakes  5 kt wind   |     13.9   11.7 |   0.60   1.29    8.5 |     20      8 |    1.8 | OK  9  firm  1  hard  0  lost  0
+Target     Flaps + airbrakes  10 kt wind  |     14.6   12.4 |   0.75   2.49   31.5 |     16      5 |   -0.4 | OK  6  firm  3  hard  1  lost  0
+Target     Flaps + airbrakes  15 kt wind  |     15.4   12.5 |   1.15   1.86   17.7 |     15      2 |    1.8 | OK  3  firm  7  hard  0  lost  0
+Aft limit  Clean              Calm        |     13.8   13.2 |   0.59   0.59    1.8 |     34     18 |    5.1 | OK  1  firm  0  hard  0  lost  0
+Aft limit  Clean              5 kt wind   |     14.6   13.0 |   0.70   1.03    5.4 |     41     11 |    2.6 | OK  9  firm  1  hard  0  lost  0
+Aft limit  Clean              10 kt wind  |     15.3   13.6 |   1.04   1.59   12.8 |     33      7 |    1.1 | OK  5  firm  5  hard  0  lost  0
+Aft limit  Clean              15 kt wind  |     16.1   14.5 |   0.77   1.42   10.2 |     29      5 |    0.6 | OK  6  firm  4  hard  0  lost  0
+Aft limit  Flaps              Calm        |     12.2   11.2 |   0.50   0.50    1.3 |     20     13 |    5.4 | OK  1  firm  0  hard  0  lost  0
+Aft limit  Flaps              5 kt wind   |     12.9   11.3 |   0.73   1.12    6.4 |     22      7 |    2.2 | OK  9  firm  1  hard  0  lost  0
+Aft limit  Flaps              10 kt wind  |     13.7   11.7 |   1.23   2.70   37.1 |     17      4 |    1.5 | OK  4  firm  5  hard  1  lost  0
+Aft limit  Flaps              15 kt wind  |     14.5   12.2 |   1.33   1.62   13.3 |     15      2 |    2.1 | OK  2  firm  8  hard  0  lost  0
+Aft limit  Airbrakes          Calm        |     15.2   13.8 |   0.51   0.51    1.3 |     29     20 |    4.0 | OK  1  firm  0  hard  0  lost  0
+Aft limit  Airbrakes          5 kt wind   |     16.0   13.8 |   0.77   1.45   10.8 |     34     12 |    0.7 | OK  9  firm  1  hard  0  lost  0
+Aft limit  Airbrakes          10 kt wind  |     16.7   13.9 |   1.28   1.62   13.3 |     31      8 |   -2.0 | OK  4  firm  6  hard  0  lost  0
+Aft limit  Airbrakes          15 kt wind  |     17.5   15.1 |   1.38   2.14   23.4 |     27      5 |   -1.8 | OK  2  firm  7  hard  1  lost  0
+Aft limit  Flaps + airbrakes  Calm        |     13.1   11.7 |   0.60   0.60    1.8 |     20     14 |    4.0 | OK  1  firm  0  hard  0  lost  0
+Aft limit  Flaps + airbrakes  5 kt wind   |     13.9   11.6 |   0.67   1.26    8.2 |     22      8 |    0.1 | OK  7  firm  3  hard  0  lost  0
+Aft limit  Flaps + airbrakes  10 kt wind  |     14.6   11.7 |   1.01   1.81   16.7 |     20      4 |    0.8 | OK  5  firm  5  hard  0  lost  0
+Aft limit  Flaps + airbrakes  15 kt wind  |     15.4   12.5 |   1.38   2.25   25.8 |     15      2 |    1.1 | OK  4  firm  5  hard  1  lost  0
+(Target CG (5% MAC unstable) and Aft CG limit (8% MAC unstable). Speeds are airspeed. sink = how fast it is descending at touchdown.
+ worst drop = the height a dead drop would need to hit as hard as the worst landing. flare and slide lengths are averages;
+ slide uses friction 0.5 on grass. worst stall margin = closest any landing came to the stall angle (negative = past it, where lift has levelled off).
+ Landings: OK = sink 1.0 m/s or less; firm = 1.0 to 2.0 m/s; hard = over 2.0 m/s, or more than 5 deg past the stall angle; lost = lost control.
+ Flare heights: [2 1 1 0.8] m, in the order of section 1.)
+
+=== 3. Summary at the aft CG limit: open ground needed beyond a 15 m tree line ===
+Setup              Wind        | Approach  Touch |  Steepest |  Descent  Flare  Slide |    TOTAL    TOTAL | Landings
+                               |    speed  speed |   descent |        m      m      m |  average  longest | 
+                               |      m/s    m/s |       deg |                        |        m        m | 
+Clean              Calm        |     13.8   13.2 |       4.8 |      154     34     18 |      206      206 | OK  1  firm  0  hard  0  lost  0
+Clean              5 kt wind   |     14.6   13.0 |       6.0 |      124     41     11 |      177      200 | OK  9  firm  1  hard  0  lost  0
+Clean              10 kt wind  |     15.3   13.6 |       7.6 |       97     33      7 |      138      168 | OK  5  firm  5  hard  0  lost  0
+Clean              15 kt wind  |     16.1   14.5 |      10.0 |       74     29      5 |      107      138 | OK  6  firm  4  hard  0  lost  0
+Flaps              Calm        |     12.2   11.2 |       7.5 |      106     20     13 |      139      139 | OK  1  firm  0  hard  0  lost  0
+Flaps              5 kt wind   |     12.9   11.3 |       9.8 |       81     22      7 |      110      118 | OK  9  firm  1  hard  0  lost  0
+Flaps              10 kt wind  |     13.7   11.7 |      13.1 |       60     17      4 |       82       89 | OK  4  firm  5  hard  1  lost  0
+Flaps              15 kt wind  |     14.5   12.2 |      18.4 |       42     15      2 |       58       73 | OK  2  firm  8  hard  0  lost  0
+Airbrakes          Calm        |     15.2   13.8 |       7.1 |      112     29     20 |      161      161 | OK  1  firm  0  hard  0  lost  0
+Airbrakes          5 kt wind   |     16.0   13.8 |       8.9 |       89     34     12 |      136      158 | OK  9  firm  1  hard  0  lost  0
+Airbrakes          10 kt wind  |     16.7   13.9 |      11.4 |       69     31      8 |      108      134 | OK  4  firm  6  hard  0  lost  0
+Airbrakes          15 kt wind  |     17.5   15.1 |      15.0 |       52     27      5 |       84      121 | OK  2  firm  7  hard  1  lost  0
+Flaps + airbrakes  Calm        |     13.1   11.7 |       9.4 |       85     20     14 |      120      120 | OK  1  firm  0  hard  0  lost  0
+Flaps + airbrakes  5 kt wind   |     13.9   11.6 |      12.3 |       65     22      8 |       95      101 | OK  7  firm  3  hard  0  lost  0
+Flaps + airbrakes  10 kt wind  |     14.6   11.7 |      16.5 |       48     20      4 |       72       83 | OK  5  firm  5  hard  0  lost  0
+Flaps + airbrakes  15 kt wind  |     15.4   12.5 |      22.7 |       34     15      2 |       51       72 | OK  4  firm  5  hard  1  lost  0
+(Speeds are airspeed: into a wind the plane crosses the ground slower by the wind speed (10 kt = 5.1 m/s).
+ Descent = motor-off glide from the tree tops down to the flare height. TOTAL = descent + flare + slide, from clearing the
+ trees to stopped: the average over the 10 gust sequences, and the longest of them.)
+In calm air, flaps + airbrakes needs 58% of the open ground the clean plane needs.
+
+=== 4. Wind limit: landings that were OK or firm, out of 20 per cell (both CG positions) ===
+Setup              |    5 kt wind |   10 kt wind |   15 kt wind |
+Clean              |    20 (100%) |    20 (100%) |    20 (100%) |
+Flaps              |    20 (100%) |    18 ( 90%) |    20 (100%) |
+Airbrakes          |    20 (100%) |    19 ( 95%) |    19 ( 95%) |
+Flaps + airbrakes  |    20 (100%) |    19 ( 95%) |    19 ( 95%) |
+
+Saved to graphs/: landing.png (+ PDF copy)
+
+
+All checks finished. Results saved in firehawk_results.txt

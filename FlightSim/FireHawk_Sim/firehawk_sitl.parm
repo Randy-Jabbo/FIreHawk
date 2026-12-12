@@ -1,0 +1,30 @@
+# FireHawk settings for ArduPlane SITL with the FireHawk JSON physics model
+# Load AFTER Tools/autotest/models/plane.parm (see README).
+# With --model JSON, sim_vehicle loads NO plane defaults by itself, so the
+# lines marked (!) matter even if plane.parm is forgotten.
+# Use the airspeed sensor (!). Without it TECS can't see speed: it sets
+# throttle from pitch angle only and assumes airspeed = demand.
+ARSPD_USE        1
+# Throttle: full PWM range = 0..100% in the physics model (!)
+# (ArduPilot default 1100..1900 would give the model 10..90% only)
+SERVO3_MIN       1000
+SERVO3_MAX       2000
+SERVO3_TRIM      1000
+# Airspeed and throttle
+AIRSPEED_CRUISE  18
+AIRSPEED_MIN     16
+AIRSPEED_MAX     24
+TRIM_THROTTLE    70
+THR_MAX          100
+# TECS limits. Gains left at ArduPlane defaults.
+TECS_CLMB_MAX    2
+TECS_SINK_MAX    3
+PTCH_LIM_MAX_DEG 15
+PTCH_LIM_MIN_DEG -15
+# Elevator: full PWM range = full +/-25 deg travel in the physics model
+SERVO2_MIN       1000
+SERVO2_MAX       2000
+SERVO2_TRIM      1500
+# Physics frames per simulated second (SITL default 1200). MATLAB answers every
+# frame, so 200 makes the sim ~6x faster. Same flight results as 1200.
+SIM_RATE_HZ      200

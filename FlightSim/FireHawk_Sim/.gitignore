@@ -1,0 +1,23 @@
+# Simulink build cache
+slprj/
+*.slxc
+*.slx.autosave
+*.slx.r20*
+
+# MATLAB editor autosave
+*.asv
+*.m~
+
+# Local backups and superseded graphs
+_backup_*/
+graphs/_old_october/
+
+# Working copies that the scripts overwrite (dated copies are kept)
+firehawk_results.txt
+firehawk_sitl_log.mat
+firehawk_sitl3d_log.mat
+
+# OS files
+Thumbs.db
+desktop.ini
+.DS_Store
